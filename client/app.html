@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BHP House Price Predictor</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Bangalore Real Estate</p>
+        <h1>BHP Price Predictor</h1>
+        <p class="hero-text">Enter your home details and location to estimate the market price using the trained Bangalore house price model.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card__item">
+          <strong>Fast</strong>
+          <span>Prediction within seconds</span>
+        </div>
+        <div class="hero-card__item">
+          <strong>Accurate</strong>
+          <span>Built on a local Bangalore market dataset</span>
+        </div>
+        <div class="hero-card__item">
+          <strong>Elegant</strong>
+          <span>Clean UI for quick input and result review</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="form-panel">
+        <div class="panel-head">
+          <h2>Predict your home price</h2>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <form id="predict-form" class="predict-form">
+          <label for="total_sqft">Total Area (sqft)</label>
+          <input id="total_sqft" name="total_sqft" type="number" step="0.01" min="1" placeholder="e.g. 1250" required />
+
+          <label for="bath">Bathrooms</label>
+          <input id="bath" name="bath" type="number" step="1" min="1" placeholder="e.g. 2" required />
+
+          <label for="bhk">Bedrooms (BHK)</label>
+          <input id="bhk" name="bhk" type="number" step="1" min="1" placeholder="e.g. 3" required />
+
+          <label for="location">Location</label>
+          <select id="location" name="location" required>
+            <option value="">Choose a location</option>
+          </select>
+
+          <button type="submit" class="button-primary">Estimate Price</button>
+        </form>
+      </section>
+
+      <aside class="result-panel">
+        <div class="result-card">
+          <h3>Estimated Sale Price</h3>
+          <p id="prediction-output" class="price empty-state">Complete the form and submit to see your predicted cost.</p>
+          <p class="price-note">Estimated price in lakhs (depending on model scale).</p>
+        </div>
+
+        <div class="result-details">
+          <h4>Why this matters</h4>
+          <p>The model uses Bangalore location data and the most relevant property features to deliver a quick estimate.</p>
+          <ul>
+            <li>Works with the `.pickle` model.</li>
+            <li>Reads feature columns from <code>columns.json</code>.</li>
+            <li>Designed for a beautiful desktop-first experience.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <section class="upload-panel">
+      <div class="panel-head">
+        <h2>Upload a new model</h2>
+        <p>Replace the current `.pickle` and `columns.json` files to refresh the prediction engine.</p>
+      </div>
+
+      <form id="upload-form" class="upload-form" enctype="multipart/form-data">
+        <label for="model_file">Pickle model file</label>
+        <input id="model_file" name="model_file" type="file" accept=".pickle,.pkl" required />
+
+        <label for="columns_file">Columns metadata file</label>
+        <input id="columns_file" name="columns_file" type="file" accept=".json" required />
+
+        <button type="submit" class="button-secondary">Upload model files</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
