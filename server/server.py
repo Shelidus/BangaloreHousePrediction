@@ -1,10 +1,25 @@
+from pathlib import Path
+from flask import send_from_directory
 import util
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 app.config["JSON_SORT_KEYS"] = False
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+CLIENT_DIR = BASE_DIR / "client"
+
+
 util.reload_model()
+
+@app.route("/")
+def home():
+    return send_from_directory(CLIENT_DIR, "app.html")
+
+
+@app.route("/<path:path>")
+def static_files(path):
+    return send_from_directory(CLIENT_DIR, path)
 
 
 @app.route("/api/locations", methods=["GET"])
